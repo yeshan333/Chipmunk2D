@@ -72,8 +72,9 @@ int main(void)
         printf("Shape creation returned NULL\n");
     }
 
-    cpBodyFree(body);
+    cpSpaceRemoveBody(space, body);
     cpSpaceFree(space);
+    cpBodyFree(body);
 
     printf("\nIf you see this, ASan did not detect the overflow.\n");
     return 0;

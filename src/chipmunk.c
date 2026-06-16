@@ -239,8 +239,11 @@ QHullReduce(cpFloat tol, cpVect *verts, int count, cpVect a, cpVect pivot, cpVec
 		int index = QHullReduce(tol, verts + 1, left_count - 1, a, verts[0], pivot, result);
 		
 		result[index++] = pivot;
-		
-		int right_count = QHullPartition(verts + left_count, count - left_count, pivot, b, tol);
+
+		int right_remaining = count - left_count;
+		if(right_remaining == 0) return index;
+
+		int right_count = QHullPartition(verts + left_count, right_remaining, pivot, b, tol);
 		return index + QHullReduce(tol, verts + left_count + 1, right_count - 1, pivot, verts[left_count], b, result + index);
 	}
 }
